@@ -1,16 +1,20 @@
-Argo CD Quickstart Guide
+# Argo CD Quickstart Guide
+
 This guide walks you through setting up Argo CD and deploying your first apps using Helm and Kustomize.
 
-1️⃣ Fork the Repository
+## 1. Fork the Repository
+
 Start by forking the Argo examples repo:
 
-👉 https://github.com/devopsjourney1/argo-examples
+[Argo Examples Repository](https://github.com/devopsjourney1/argo-examples)
 
-2️⃣ Install Argo CD on Kubernetes
+## 2. Install Argo CD on Kubernetes
+
 Make sure Docker and Kubernetes (e.g., via Docker Desktop or Minikube) are up and running.
 
 Then run the following commands in your terminal:
 
+```bash
 # Create Argo CD namespace
 kubectl create namespace argocd
 
@@ -19,19 +23,29 @@ kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/st
 
 # Create a dev namespace for your app
 kubectl create namespace dev
-3️⃣ Access the Argo CD Web UI
+```
+## 3. Access the Argo CD Web UI
+
 Argo CD runs as a service inside the cluster. To access it:
 
+```bash
 kubectl port-forward service/argocd-server -n argocd 8080:443
-Then open your browser and go to: 👉 http://localhost:8080/
+```
 
-You may need to bypass a certificate warning (especially in Chrome; Firefox handles this more gracefully).
+Then open your browser and go to: [http://localhost:8080/](http://localhost:8080/)
 
-4️⃣ Login to Argo CD
-Username: admin
-Password: Run this to retrieve and decode the initial password:
+> **Note:** You may need to bypass a certificate warning (especially in Chrome; Firefox handles this more gracefully).
+
+## 4. Login to Argo CD
+
+- **Username:** `admin`
+- **Password:** Run this to retrieve and decode the initial password:
+
+```bash
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
-📌 Ignore the % symbol if it appears at the end of the password.
+```
+
+> **Note:** Ignore the % symbol if it appears at the end of the password.
 
 5️⃣ Deploy Your First App (Helm)
 We’ll deploy a Helm-based app first.
@@ -61,19 +75,25 @@ You’ll now see a graphical view of the app, including services, replica sets, 
 You can verify in the terminal:
 
 kubectl get all -n dev
-7️⃣ Access the Deployed App
-kubectl port-forward service/myhelmapp 8888:80 -n dev
-Then visit: 👉 http://localhost:8888/
+## 7. Access the Deployed App
 
-8️⃣ Enable Auto-Sync and Trigger a Change
-Enable Auto-Sync:
-In the Argo CD UI, go to your app
-Click App Details → Enable Auto-Sync
-Now Make a Change:
-In GitHub, open values-dev.yaml
-Change replicaCount from 5 to 2
-Commit the change
-Go back to Argo CD and refresh — you should now see the pod count automatically drop to 2!
+```bash
+kubectl port-forward service/myhelmapp 8888:80 -n dev
+```
+
+Then visit: [http://localhost:8888/](http://localhost:8888/)
+
+## 8. Enable Auto-Sync and Trigger a Change
+
+### Enable Auto-Sync:
+1. In the Argo CD UI, go to your app
+2. Click App Details → Enable Auto-Sync
+
+### Make a Change:
+1. In GitHub, open `values-dev.yaml`
+2. Change `replicaCount` from 5 to 2
+3. Commit the change
+4. Go back to Argo CD and refresh — you should now see the pod count automatically drop to 2!
 
 9️⃣ Roll Back a Change
 Want to revert to 5 pods?
