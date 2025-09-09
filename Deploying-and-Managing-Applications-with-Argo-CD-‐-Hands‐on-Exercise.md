@@ -151,8 +151,8 @@ After syncing, it's important to verify that your application was deployed corre
 4. Access the Application (Optional)
    ```bash
    # Port forward the service to test
-   kubectl port-forward svc/guestbook-ui 8080:80
-   # Access http://localhost:8080 in your browser
+   kubectl port-forward svc/guestbook-ui 8081:80
+   # Access http://localhost:8081 in your browser
    ```
 
 5. Check Application Logs
