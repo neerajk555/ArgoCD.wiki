@@ -9,31 +9,47 @@ Learn how to install the Argo CD CLI tool and perform initial login on Ubuntu.
 
 ## Steps
 
-### 1. Download the Argo CD CLI
+### 1. Installation Method A (Recommended) - Using Installation Script
+
+```bash
+# Download and run the official installation script
+curl -sSL -o install-argocd.sh https://raw.githubusercontent.com/argoproj/argo-cd/stable/hack/install.sh
+chmod +x install-argocd.sh
+sudo ./install-argocd.sh
+```
+
+### 2. Installation Method B (Manual Installation)
+
+If the script method doesn't work, follow these manual steps:
 
 ```bash
 # Download the latest version of Argo CD CLI
 curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
-```
 
-### 2. Make the Binary Executable
-
-```bash
 # Add execute permissions to the binary
 chmod +x argocd-linux-amd64
-```
 
-### 3. Move to System Path
-
-```bash
 # Move the binary to a location in your system PATH
 sudo mv argocd-linux-amd64 /usr/local/bin/argocd
 ```
 
-### 4. Verify Installation
+### 3. Verify Installation
 
 ```bash
-# Verify that the installation was successful
+# First, verify the binary is in place
+ls -l /usr/local/bin/argocd
+
+# Check if /usr/local/bin is in your PATH
+echo $PATH | grep "/usr/local/bin"
+
+# Try the version command
+argocd version
+
+# If the above doesn't work, try with full path
+/usr/local/bin/argocd version
+
+# If still not working, try opening a new terminal to refresh PATH
+# Then run
 argocd version
 ```
 
